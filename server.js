@@ -15,11 +15,6 @@ app.use(express.json({ limit: "100kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 const apiKey = process.env.GEMINI_API_KEY;
-console.log(
-  "Loaded API Key preview:",
-  apiKey ? `${apiKey.substring(0, 6)}...` : "NOT FOUND"
-);
-
 const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
 const systemInstruction = `
